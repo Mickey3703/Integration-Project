@@ -1,0 +1,41 @@
+<div class="form-card">
+
+  <h2>Submit Details</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+
+    <!-- NAME -->
+    <label>Name</label>
+    <input formControlName="name" />
+
+    <div class="error"
+         *ngIf="submitted && form.get('name')?.invalid">
+      Name is required (min 2 characters)
+    </div>
+
+    <!-- EMAIL -->
+    <label>Email</label>
+    <input formControlName="email" />
+
+    <div class="error"
+         *ngIf="submitted && form.get('email')?.invalid">
+      Enter a valid email
+    </div>
+
+    <!-- BUTTON -->
+    <button type="submit" [disabled]="loading">
+      {{ loading ? 'Submitting...' : 'Submit' }}
+    </button>
+
+  </form>
+
+  <!-- MESSAGES -->
+  <p class="success" *ngIf="successMessage">
+    ✅ {{ successMessage }}
+  </p>
+
+  <p class="error" *ngIf="errorMessage">
+    ❌ {{ errorMessage }}
+  </p>
+
+</div>
